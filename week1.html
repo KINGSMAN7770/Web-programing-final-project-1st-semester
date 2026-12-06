@@ -1,0 +1,129 @@
+<!--
+  Неделя 1 — страница «Кибербезопасность» (week1.html)
+  Что добавлено на этой неделе:
+    - Базовый HTML-каркас: шапка с логотипом E|C COLLEGE и меню, первый экран (хлебные крошки, заголовок, описание, 2 кнопки).
+    - Палитра и шрифт вынесены в CSS-переменные :root, минимальные стили для читаемости.
+  Написано с помощью ИИ (Claude, Anthropic) — по заданию Web Programming.
+-->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кибербезопасность — Engineering College, Бишкек</title>
+  <style>
+    /* ===== Неделя 1: переменные, шрифты, каркас ===== */
+    :root {
+      --white: #FFFFFF;
+      --bg-alt: #F8F9FA;
+      --bg-alt-2: #F3F4F6;
+      --dark: #0B0F19;
+      --dark-2: #111827;
+      --heading: #111827;
+      --text: #4B5563;
+      --muted: #6B7280;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --border: #E5E7EB;
+      --border-dark: #1F2937;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --container: 1200px;
+      --font: "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--white); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    h1, h2, h3, h4 { color: var(--heading); }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+
+    .btn { display: inline-block; padding: 12px 22px; border-radius: var(--radius-btn); font-weight: 600; border: 1px solid transparent; }
+    .btn--primary { background: var(--accent); color: var(--white); }
+    .btn--outline { border-color: var(--border); color: var(--heading); }
+    .btn--sm { padding: 8px 16px; font-size: 14px; }
+
+    .header { border-bottom: 1px solid var(--border); }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo__mark { background: var(--heading); color: var(--white); font-weight: 800; padding: 6px 10px; border-radius: 6px; }
+    .logo__mark i { font-style: normal; color: var(--accent); }
+    .logo__text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo__name { font-weight: 800; color: var(--heading); }
+    .logo__sub { font-size: 11px; color: var(--muted); letter-spacing: .1em; }
+    .nav__list { display: flex; gap: 16px; }
+    .nav__link { font-size: 15px; }
+    .nav__link[aria-current="page"] { color: var(--accent); }
+    .header__actions { display: flex; align-items: center; gap: 12px; }
+    .lang { font-size: 13px; color: var(--muted); }
+    .lang .is-active { color: var(--heading); font-weight: 600; }
+
+    .hero { padding: 56px 0; }
+    .breadcrumbs ol { display: flex; gap: 8px; list-style: none; font-size: 13px; color: var(--muted); margin-bottom: 32px; }
+    .breadcrumbs li + li::before { content: "/"; margin-right: 8px; }
+    .breadcrumbs a { text-transform: uppercase; letter-spacing: .08em; }
+    .badge { display: inline-block; color: var(--accent); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+    .hero__title { font-size: 64px; line-height: 1.05; }
+    .hero__subtitle { font-size: 18px; max-width: 640px; margin: 20px 0 32px; }
+    .hero__actions { display: flex; gap: 12px; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="Engineering College — на главную">
+        <span class="logo__mark">E<i>|</i>C</span>
+        <span class="logo__text">
+          <span class="logo__name">COLLEGE</span>
+          <span class="logo__sub">ENGINEERING · BISHKEK</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li><a href="#" class="nav__link" aria-current="page">Направления</a></li>
+          <li><a href="#" class="nav__link">Поступление</a></li>
+          <li><a href="#" class="nav__link">Студенческая жизнь ▾</a></li>
+          <li><a href="#" class="nav__link">О колледже</a></li>
+          <li><a href="#contacts" class="nav__link">Контакты</a></li>
+          <li><a href="#" class="nav__link">Партнёры</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang"><a href="#" class="is-active">RU</a> / <a href="#">EN</a></div>
+        <a href="#apply" class="btn btn--primary btn--sm">Подать заявку</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <ol>
+            <li><a href="#">Направления</a></li>
+            <li><span aria-current="page">Кибербезопасность</span></li>
+          </ol>
+        </nav>
+        <span class="badge">Набор открыт</span>
+        <h1 class="hero__title">Кибер&shy;безопасность</h1>
+        <p class="hero__subtitle">
+          Этичный хакинг, сетевая безопасность и криптография на реальных кейсах.
+          Учишься думать как атакующий, чтобы защищать системы как профессионал.
+        </p>
+        <div class="hero__actions">
+          <a href="#apply" class="btn btn--primary">Подать заявку</a>
+          <a href="#" class="btn btn--outline" download>Учебный план (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  </body>
+</html>
